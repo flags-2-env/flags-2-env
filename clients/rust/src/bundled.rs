@@ -10,7 +10,9 @@ use crate::{
     ResolvedCommands, StructuredParse,
 };
 
-unsafe extern "C" {
+// Rust 2021: foreign functions remain unsafe to call; the unsafe-extern
+// block syntax itself requires Rust 1.82 or newer.
+extern "C" {
     fn f2e_coerce_json(values_json: *const c_char) -> *mut c_char;
     fn f2e_coerce_json_from_file(
         config_path: *const c_char,
